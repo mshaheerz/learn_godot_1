@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://kvdkwelsl115"]
 
 [ext_resource type="Script" uid="uid://bbq0tk24ys0oc" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="AudioStream" uid="uid://udgtw8xuy1cb" path="res://Assets/SoundEffects/squash-jump2.ogg" id="2_4gyqm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1mxr"]
 resource_name = "Material"
@@ -230,6 +231,10 @@ shape = SubResource("CylinderShape3D_4gyqm")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12107575, 0.33062097)
 target_position = Vector3(0, -0.3, 0)
 collision_mask = 2
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1274465544]
+stream = ExtResource("2_4gyqm")
+volume_db = -20.0
 
 [connection signal="body_entered" from="SideChecker" to="." method="_on_side_checker_body_entered"]
 [connection signal="body_entered" from="TopChecker" to="." method="_on_top_checker_body_entered"]

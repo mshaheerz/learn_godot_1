@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d1hsbpw2c0b1r"]
+
+[ext_resource type="AudioStream" uid="uid://dy8kxsly7cxb1" path="res://Assets/SoundEffects/enemy-lose4.ogg" id="1_g5net"]
+[ext_resource type="Script" uid="uid://dnladi1hup8hm" path="res://sound_manager.gd" id="1_mdjn0"]
+[ext_resource type="AudioStream" uid="uid://dft0avnovmoj5" path="res://Assets/SoundEffects/coin-coin3.ogg" id="3_22ksp"]
+[ext_resource type="AudioStream" uid="uid://bih4yoqpcamyu" path="res://Assets/SoundEffects/button-maximize_007.ogg" id="4_ndygv"]
+[ext_resource type="AudioStream" uid="uid://urcqlvwsi65j" path="res://Assets/SoundEffects/fall-gameover2.ogg" id="5_h8btt"]
+[ext_resource type="AudioStream" uid="uid://bm00t52cs1w1w" path="res://Assets/Music/Menu-RetroMystic.ogg" id="6_7jwsb"]
+[ext_resource type="AudioStream" uid="uid://chwdxva3n77hi" path="res://Assets/Music/Level-RetroBeat.ogg" id="7_h42hm"]
+
+[node name="SoundManager" type="Control" unique_id=30529354]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mdjn0")
+
+[node name="SoundEnemy" type="AudioStreamPlayer2D" parent="." unique_id=1447931885]
+stream = ExtResource("1_g5net")
+volume_db = -20.0
+
+[node name="SoundCoin" type="AudioStreamPlayer2D" parent="." unique_id=447806665]
+stream = ExtResource("3_22ksp")
+volume_db = -15.0
+
+[node name="SoundButton" type="AudioStreamPlayer2D" parent="." unique_id=861664352]
+stream = ExtResource("4_ndygv")
+volume_db = 1.095
+
+[node name="SoundFall" type="AudioStreamPlayer2D" parent="." unique_id=579962]
+stream = ExtResource("5_h8btt")
+volume_db = -6.333
+
+[node name="MusicMenu" type="AudioStreamPlayer2D" parent="." unique_id=279947050]
+stream = ExtResource("6_7jwsb")
+volume_db = 3.122
+
+[node name="MusicLevel" type="AudioStreamPlayer2D" parent="." unique_id=305380398]
+stream = ExtResource("7_h42hm")
+volume_db = 7.771

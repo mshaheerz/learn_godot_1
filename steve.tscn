@@ -2,15 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmb0f5yaxodm5" path="res://steve.gd" id="1_bh3ft"]
 [ext_resource type="Texture2D" uid="uid://bbt3q514idave" path="res://Assets/models/game-robot-001_robot_mix_decals.png" id="2_8vtpt"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bh3ft"]
-albedo_color = Color(0.40799993, 1, 0.26, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_hdy3p"]
-material = SubResource("StandardMaterial3D_bh3ft")
-size = Vector3(0.5, 0.5, 0.5)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_bh3ft"]
+[ext_resource type="AudioStream" uid="uid://csre15vd1eur5" path="res://Assets/SoundEffects/jump-jump4.ogg" id="3_2sxuh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8vtpt"]
 radius = 0.30419922
@@ -909,14 +901,6 @@ _data = {
 collision_mask = 22
 script = ExtResource("1_bh3ft")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1802602273]
-visible = false
-mesh = SubResource("BoxMesh_hdy3p")
-
-[node name="Face" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1688466200]
-transform = Transform3D(0.28331172, 0, 0, 0, -1.1781965e-09, 0.28331172, 0, -0.026953995, -1.2383949e-08, 0, -1.2221013e-08, -0.2795842)
-mesh = SubResource("CylinderMesh_bh3ft")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1280746119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10467529, 0)
 shape = SubResource("CapsuleShape3D_8vtpt")
@@ -1016,3 +1000,7 @@ skeleton = NodePath("..")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1768640366]
 libraries/ = SubResource("AnimationLibrary_y4efa")
+
+[node name="SoundJump" type="AudioStreamPlayer3D" parent="." unique_id=1283954942]
+stream = ExtResource("3_2sxuh")
+volume_db = -20.0

@@ -38,11 +38,14 @@ func turn_around():
 
 
 func _on_side_checker_body_entered(body: Node3D) -> void:
+	SoundManager.play_enemy_sound()
+	#await get_tree().create_timer(0.6).timeout
 	get_tree().change_scene_to_file("res://menu_gameover.tscn")
 
 
 func _on_top_checker_body_entered(body: Node3D) -> void:
 	$AnimationPlayer.play("squash")
+	$AudioStreamPlayer3D.play()
 	body.bounce()
 	$SideChecker.set_collision_mask_value(1, false)
 	$TopChecker.set_collision_mask_value(1, false)

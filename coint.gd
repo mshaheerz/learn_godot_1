@@ -18,6 +18,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	Global.coins += 1
+	SoundManager.play_sound_coin()
 	hud.get_node("CoinsLabel").text = str(Global.coins)
 	print(Global.coins)
 	if Global.coins >= Global.NUM_COINS_TO_WIN:
