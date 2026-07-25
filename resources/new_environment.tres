@@ -1,0 +1,22 @@
+[gd_resource type="Environment" format=3 uid="uid://dgwmomnf34pp7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hn12h"]
+sky_top_color = Color(0.4268, 0.7255602, 0.97, 1)
+sky_horizon_color = Color(0.9936816, 0.95751005, 0.70413417, 1)
+sky_curve = 0.20490594
+sky_cover_modulate = Color(0.966438, 0.7110964, 0.7673331, 1)
+ground_bottom_color = Color(0.13, 0.093383335, 0.045500003, 1)
+ground_horizon_color = Color(0.72300935, 0.5795678, 0.2621135, 1)
+ground_curve = 0.019318732
+sun_angle_max = 97.92
+
+[sub_resource type="Sky" id="Sky_ihfcg"]
+sky_material = SubResource("ProceduralSkyMaterial_hn12h")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_ihfcg")
+ambient_light_color = Color(1, 0.9135421, 0.9490729, 1)
+ambient_light_sky_contribution = 0.65
+ssr_enabled = true
+ssao_enabled = true

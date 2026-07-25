@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dobbwwsrgjy2e"]
+
+[ext_resource type="Script" uid="uid://bsbt2ju00rhha" path="res://john.gd" id="1_3k6ew"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hdy3p"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bh3ft"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="John" type="CharacterBody3D" unique_id=1594741081]
+script = ExtResource("1_3k6ew")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1802602273]
+mesh = SubResource("BoxMesh_hdy3p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1280746119]
+shape = SubResource("BoxShape3D_bh3ft")

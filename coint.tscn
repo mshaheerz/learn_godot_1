@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bm0hxigor3x6n"]
+
+[ext_resource type="Script" uid="uid://ohc1pag3q3jx" path="res://coint.gd" id="1_3vcy1"]
+[ext_resource type="ArrayMesh" uid="uid://chcr0tewn7o6b" path="res://Assets/models/coint_new.tres" id="2_6jm8m"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3vcy1"]
+height = 0.15
+radius = 0.3
+
+[sub_resource type="Animation" id="Animation_6jm8m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0wfkd"]
+resource_name = "bounce"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2041056, 0.29815006),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.3652698, 0), Vector3(0, 0.570503, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_2lgsv"]
+_data = {
+&"RESET": SubResource("Animation_6jm8m"),
+&"bounce": SubResource("Animation_0wfkd")
+}
+
+[node name="coin" type="Area3D" unique_id=344923682]
+collision_layer = 4
+script = ExtResource("1_3vcy1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=861263146]
+transform = Transform3D(-1.4082739e-08, 0.5946644, 0, 0.0051504653, 4.1554732e-10, -0.30472535, -0.32213435, -2.5990284e-08, -0.0048721205, 0, 0, 0)
+mesh = ExtResource("2_6jm8m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1844295515]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("CylinderShape3D_3vcy1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2098335679]
+libraries/ = SubResource("AnimationLibrary_2lgsv")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
