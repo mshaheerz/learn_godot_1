@@ -10,8 +10,8 @@ func _ready() -> void:
 
 func move():
 	var move_tween = create_tween()
-	move_tween.tween_property(self, "position",b,time)
-	move_tween.tween_property(self, "position",a,time)
-	await get_tree().create_timer(2 * time).timeout
+	move_tween.tween_property(self, "position",b,time).set_trans(Tween.TRANS_CUBIC).set_delay(pause)
+	move_tween.tween_property(self, "position",a,time).set_trans(Tween.TRANS_CUBIC).set_delay(pause)
+	await get_tree().create_timer(2 * time + pause).timeout
 	move()
 	

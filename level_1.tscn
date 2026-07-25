@@ -186,9 +186,14 @@ direction = Vector3(1, 0, 0)
 
 [node name="MovingPlatforms" type="Node3D" parent="." unique_id=1000907734]
 
-[node name="Platform3x2" parent="MovingPlatforms" unique_id=1425780111 instance=ExtResource("9_5rr72")]
+[node name="Platform3x2-1" parent="MovingPlatforms" unique_id=1425780111 instance=ExtResource("9_5rr72")]
 transform = Transform3D(0.99998945, 0, 0.0045902, 0, 1, 0, -0.0045902, 0, 0.99998945, -35.075, 5.003, -16.850918)
 a = Vector3(-35.075, 5.003, -17.286)
 b = Vector3(-35.075, 5.003, -11.286)
+
+[node name="Platform3x2-2" parent="MovingPlatforms" unique_id=808601307 instance=ExtResource("9_5rr72")]
+transform = Transform3D(0.99998945, 0, 0.0045902, 0, 1, 0, -0.0045902, 0, 0.99998945, 19.00385, 4.777398, 6.393768)
+a = Vector3(19.004, -0.059, 6.394)
+b = Vector3(19.004, 4.777, 6.394)
 
 [connection signal="body_entered" from="FallZone" to="Steve" method="_on_fall_zone_body_entered"]

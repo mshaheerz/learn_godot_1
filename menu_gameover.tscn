@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cgshx1gvbgyke"]
+
+[ext_resource type="Script" uid="uid://ciqj4fhyllrbv" path="res://menu_gameover.gd" id="1_ligyw"]
+[ext_resource type="FontFile" uid="uid://dlvd3rpoiqo8b" path="res://Assets/font/SquadaOne-Regular.ttf" id="2_nwu0j"]
+[ext_resource type="Texture2D" uid="uid://clqnwhwx03wbw" path="res://Assets/images/image-screen-gameover.png" id="3_kg4uu"]
+
+[node name="MenuGameover" type="Control" unique_id=73788828]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ligyw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=984242619]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -16.0
+offset_right = 1158.0
+offset_bottom = 643.0
+color = Color(0.2901961, 0, 0.06666667, 1)
+
+[node name="Label" type="Label" parent="." unique_id=156562819]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 71.00001
+offset_right = 818.0
+offset_bottom = 199.0
+rotation = -0.06263127
+theme_override_colors/font_color = Color(0.8841618, 0, 0.022697885, 0.9098039)
+theme_override_colors/font_shadow_color = Color(0.92941177, 0.73333335, 0.22352941, 0.9764706)
+theme_override_constants/line_spacing = 9
+theme_override_fonts/font = ExtResource("2_nwu0j")
+theme_override_font_sizes/font_size = 120
+text = "GAME OVER"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1881350069]
+layout_mode = 0
+offset_left = 144.0
+offset_top = -62.0
+offset_right = 1005.0
+offset_bottom = 561.0
+texture = ExtResource("3_kg4uu")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="." unique_id=1357622536]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 526.0
+offset_right = 709.0
+offset_bottom = 603.0
+theme_override_colors/font_color = Color(0.9472453, 0.8994044, 7.70092e-07, 1)
+theme_override_colors/font_focus_color = Color(0.2627451, 1, 0.69803923, 1)
+theme_override_colors/font_pressed_color = Color(0.44705883, 1, 0.36862746, 1)
+theme_override_colors/font_hover_color = Color(0.59539795, 0.8385284, 0.26792604, 1)
+theme_override_fonts/font = ExtResource("2_nwu0j")
+theme_override_font_sizes/font_size = 64
+text = "MAIN MENU"
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

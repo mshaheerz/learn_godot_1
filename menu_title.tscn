@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://q8pqu0gyugof"]
+
+[ext_resource type="Script" uid="uid://7kpvby2xv3pv" path="res://menu_title.gd" id="1_5cs7u"]
+[ext_resource type="FontFile" uid="uid://dlvd3rpoiqo8b" path="res://Assets/font/SquadaOne-Regular.ttf" id="1_n3opb"]
+[ext_resource type="Texture2D" uid="uid://b0enkyy7ve70y" path="res://Assets/images/image-screen-title.png" id="2_5cs7u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_weaej"]
+bg_color = Color(1, 0.30980393, 0.46666667, 0)
+border_color = Color(0, 0, 0, 0)
+
+[node name="MenuTitle" type="Control" unique_id=2127424197]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5cs7u")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1083615117]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -11.0
+offset_right = 1155.0
+offset_bottom = 648.0
+color = Color(0.024145177, 0, 0.39536077, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1407616828]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 49.0
+offset_right = 893.0
+offset_bottom = 282.0
+rotation = -0.06263127
+theme_override_colors/font_color = Color(1, 0, 1, 0.9098039)
+theme_override_colors/font_shadow_color = Color(0.92941177, 0.73333335, 0.22352941, 0.9764706)
+theme_override_constants/line_spacing = 9
+theme_override_fonts/font = ExtResource("1_n3opb")
+theme_override_font_sizes/font_size = 70
+text = "3D PLATFORMER GAME"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=96839854]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 57.0
+offset_right = 976.0
+offset_bottom = 680.0
+texture = ExtResource("2_5cs7u")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="." unique_id=649344185]
+layout_mode = 0
+offset_left = 588.0
+offset_top = 218.0
+offset_right = 712.0
+offset_bottom = 309.0
+theme_override_colors/font_color = Color(0.43416002, 0.67, 0.080400005, 1)
+theme_override_colors/font_focus_color = Color(0.36057204, 0.932595, 0.2645979, 1)
+theme_override_colors/font_pressed_color = Color(0.22745098, 0.96862745, 0, 1)
+theme_override_colors/font_hover_color = Color(0.23921569, 1, 0.61960787, 1)
+theme_override_fonts/font = ExtResource("1_n3opb")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = SubResource("StyleBoxFlat_weaej")
+text = "PLAY"
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

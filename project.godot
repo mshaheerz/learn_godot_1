@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="godot_tutorial_1"
-run/main_scene="uid://oui08dq3iwjj"
+run/main_scene="uid://q8pqu0gyugof"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 

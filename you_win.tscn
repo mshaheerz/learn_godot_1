@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cgi0psdrgtd3p"]
+
+[ext_resource type="Script" uid="uid://cxu3y1qiunirj" path="res://you_win.gd" id="1_rlycu"]
+[ext_resource type="FontFile" uid="uid://dlvd3rpoiqo8b" path="res://Assets/font/SquadaOne-Regular.ttf" id="2_20tug"]
+[ext_resource type="Texture2D" uid="uid://c2ihirmlrop2s" path="res://Assets/images/image-screen-win.png" id="3_rlycu"]
+
+[node name="YouWin" type="Control" unique_id=701462794]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rlycu")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=696395750]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -16.0
+offset_right = 1158.0
+offset_bottom = 643.0
+color = Color(0.21142522, 0.72982836, 0.4563424, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1807634459]
+layout_mode = 0
+offset_left = 356.99997
+offset_top = 1.9999771
+offset_right = 837.0
+offset_bottom = 129.99997
+rotation = 0.10017736
+theme_override_colors/font_color = Color(0, 1, 0.25882354, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0.9764706)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 9
+theme_override_fonts/font = ExtResource("2_20tug")
+theme_override_font_sizes/font_size = 120
+text = "YOU WIN !"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1966142784]
+layout_mode = 0
+offset_left = 64.0
+offset_top = -140.0
+offset_right = 1055.0
+offset_bottom = 576.0
+texture = ExtResource("3_rlycu")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="." unique_id=440177697]
+layout_mode = 0
+offset_left = 323.0
+offset_top = 487.0
+offset_right = 861.0
+offset_bottom = 605.0
+theme_override_colors/font_color = Color(0.2062312, 0.99999994, 0.932002, 1)
+theme_override_colors/font_focus_color = Color(0.26257068, 0.3468377, 0, 1)
+theme_override_colors/font_pressed_color = Color(1.732707e-06, 0.51295435, 0.51449955, 1)
+theme_override_colors/font_hover_color = Color(0.22783625, 0.43256754, 0, 1)
+theme_override_fonts/font = ExtResource("2_20tug")
+theme_override_font_sizes/font_size = 70
+text = "MAIN MENU"
+flat = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

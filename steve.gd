@@ -74,7 +74,7 @@ func align_with_floor(floor_normal):
 
 
 func _on_fall_zone_body_entered(body: Node3D) -> void:
-	get_tree().change_scene_to_file("res://level_1.tscn")
+	get_tree().change_scene_to_file("res://menu_gameover.tscn")
 
 
 func bounce():
