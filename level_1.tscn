@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bm0hxigor3x6n" path="res://coint.tscn" id="5_rka8t"]
 [ext_resource type="PackedScene" uid="uid://utrum5n7lg11" path="res://hud.tscn" id="7_j7kpp"]
 [ext_resource type="PackedScene" uid="uid://kvdkwelsl115" path="res://enemy.tscn" id="8_bjebc"]
+[ext_resource type="PackedScene" uid="uid://bt2wf3a6bfka6" path="res://platform_3x_2.tscn" id="9_5rr72"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rka8t"]
 size = Vector3(115, 1, 130.6878)
@@ -153,6 +154,7 @@ direction = Vector3(1, 0, 0)
 [node name="Enemy5" parent="Enemies" unique_id=45925057 instance=ExtResource("8_bjebc")]
 transform = Transform3D(-0.97514176, 0, -0.22158247, 0, 1, 0, 0.22158247, 0, -0.97514176, 2.8459754, 0.48161173, -3.549784)
 SPEED = 6
+turns_around_at_edges = false
 direction = Vector3(0, 0, -1)
 
 [node name="Enemy6" parent="Enemies" unique_id=1904304642 instance=ExtResource("8_bjebc")]
@@ -170,11 +172,23 @@ transform = Transform3D(0.99926436, 0, -0.03835311, 0, 1, 0, 0.03835311, 0, 0.99
 SPEED = 8
 direction = Vector3(0, 0, 1)
 
+[node name="Enemy9" parent="Enemies" unique_id=937500370 instance=ExtResource("8_bjebc")]
+transform = Transform3D(0.99926436, 0, -0.03835311, 0, 1, 0, 0.03835311, 0, 0.99926436, -7.2302103, 5.543918, -21.595139)
+SPEED = 8
+direction = Vector3(0, 0, 1)
+
 [node name="Enemy2" parent="Enemies" unique_id=734536035 instance=ExtResource("8_bjebc")]
 transform = Transform3D(-0.03835292, 0, -0.99926424, 0, 1, 0, 0.99926424, 0, -0.03835292, 8.544767, 0.32105303, 4.9075303)
 
 [node name="Enemy3" parent="Enemies" unique_id=545988661 instance=ExtResource("8_bjebc")]
 transform = Transform3D(0.2956748, 0, 0.95528877, 0, 1, 0, -0.95528877, 0, 0.2956748, 8.544767, 0.32105303, 9.474413)
 direction = Vector3(1, 0, 0)
+
+[node name="MovingPlatforms" type="Node3D" parent="." unique_id=1000907734]
+
+[node name="Platform3x2" parent="MovingPlatforms" unique_id=1425780111 instance=ExtResource("9_5rr72")]
+transform = Transform3D(0.99998945, 0, 0.0045902, 0, 1, 0, -0.0045902, 0, 0.99998945, -35.075, 5.003, -16.850918)
+a = Vector3(-35.075, 5.003, -17.286)
+b = Vector3(-35.075, 5.003, -11.286)
 
 [connection signal="body_entered" from="FallZone" to="Steve" method="_on_fall_zone_body_entered"]

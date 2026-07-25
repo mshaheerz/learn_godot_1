@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 
 @export var SPEED = 3
+@export var turns_around_at_edges :=true
 @export var direction : = Vector3(-1,0,0)
 var turning := false
 
@@ -17,7 +18,10 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	if is_on_wall() and not turning:
+	if is_on_wall() and not turning: #if any wall its turn oposit
+		turn_around()
+		
+	if not $RayCast3D.is_colliding() and is_on_floor() and not turning and turns_around_at_edges: #if any cliff enemy doesnt fall
 		turn_around()
 		
 		
